@@ -1,0 +1,11 @@
+LIB "sgbasis.lib"; LIB "sgcomp.lib"; system("--ticks-per-sec",1000);
+
+ring tg = 0,(x,y,z),dp;
+ideal Theta = (x2+y)^2, (y2+z)^2, (x+z2)^2;
+intmat W = ordMatrix(); intmat E = expMatrix(Theta); intmat WE = W*E;
+"ROWS_WE", nrows(WE); "WE", WE;
+"LMTHETA", lead(Theta);
+ring r = 0,(y,z,x),dp;
+intmat Ws = ordMatrix();
+"ROWS_WS", nrows(Ws); "WS", Ws;
+quit;

@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the accompanying manuscript."
+title: "sgbasis: SAGBI-Groebner bases under composition with induced monomial orders (SINGULAR library and experiments)"
+version: "1.0"
+date-released: "2026-12-22"
+license: GPL-3.0-or-later
+repository-code: "https://github.com/junaidalamkhan-stack/sgbasis"
+authors:
+  - family-names: Khan
+    given-names: Junaid Alam
+    affiliation: "Department of Mathematical Sciences, Institute of Business Administration, Karachi, Pakistan"
+preferred-citation:
+  type: unpublished
+  title: "SAGBI-Groebner bases under composition with induced monomial orders"
+  authors:
+    - family-names: Khan
+      given-names: Junaid Alam
+  year: 2026
+  notes: "Manuscript"

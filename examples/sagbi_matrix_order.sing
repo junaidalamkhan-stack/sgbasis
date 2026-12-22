@@ -1,0 +1,5 @@
+LIB "sagbi.lib";
+ring a = 0,(x,y,z),dp; ideal G = x2,y2,xy+y; sagbi(G);
+ring b = 0,(x,y,z),M(2,2,2,0,0,-2,0,-2,0); ideal G = x2,y2,xy+y; sagbi(G); attrib(b,"global");
+ring c = 0,(x,y,z),M(1,1,1,0,0,-1,0,-1,0); ideal G = x2,y2,xy+y; sagbi(G);
+quit;

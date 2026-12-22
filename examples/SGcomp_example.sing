@@ -1,0 +1,11 @@
+LIB "sgbasis.lib";
+ring R = 0,(x,y,z),dp;
+ideal G = x2, y2, xy+y; ideal F = x2*y2+xy+y, (xy+y)^2-x2;
+ring T = 0,(x,y,z),lp;
+ideal Theta = x+y+z+1, xy+y2+z+1, xz+y2+z;
+list L = SGcomp(R, "G", "F", Theta);
+L[3]; lead(L[2]);
+list L2 = SGcomp(R, "G", "F", Theta, "SGBasis");
+L2[3]; lead(L2[2]);
+"missing in SGB output:", sgMissing(L2[2], L[2], L2[1]);
+quit;

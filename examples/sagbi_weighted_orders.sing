@@ -1,0 +1,8 @@
+LIB "sagbi.lib";
+ring a = 0,(x,y,z),dp; ideal G = x2,y2,xy+y; sagbi(G);
+ring b = 0,(x,y,z),wp(1,1,1); ideal G = x2,y2,xy+y; sagbi(G);
+ring c = 0,(x,y,z),wp(1,2,3); ideal G = x2,y2,xy+y; sagbi(G);
+ring d = 0,(x,y,z),(a(1,2,3),dp); ideal G = x2,y2,xy+y; sagbi(G);
+ring e = 0,(x,y,z),Dp; ideal G = x2,y2,xy+y; sagbi(G);
+ring f = 0,(x,y,z),lp; ideal G = x2,y2,xy+y; sagbi(G);
+quit;

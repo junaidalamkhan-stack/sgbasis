@@ -1,0 +1,16 @@
+LIB "sgbasis.lib";
+system("--ticks-per-sec",1000);
+ring q = 0,(x,y,z),dp;
+ideal G = x2, y2, xy+y; ideal F = x2*y2+xy+y, (xy+y)^2-x2;
+ideal H = sagbi(G);
+int t=timer; ideal S = SGB(F,H); "time", timer-t; "SGB leads:", lead(S);
+ideal St = SGBasis(F,H);
+"missing", sgMissing(St, S, H), "failing", sgCheck(simplify(S,2), H);
+ring q2=0,(x,y),Dp;
+ideal A=x2,xy; ideal I=x3y+x2,x4+x2y2,-x3y3-x2y2;
+ideal S2 = SGB(I,A); S2; ideal A2 = sagbi(A); "check2", sgCheck(S2,A2), sgMissing(SGBasis(I,A2), S2, A2);
+ring q3=0,(w,x,y,z),lp;
+ideal A=wxy+2z2, y2-4z, x+3y;
+ideal I= wxy-y2+2z2+4z, x+y2+3y-4z, x2+6xy+9y2;
+ideal S3 = SGB(I,A); S3; ideal A3 = sagbi(A); "check3", sgCheck(simplify(S3,2),A3), sgMissing(SGBasis(I,A3), S3, A3);
+quit;

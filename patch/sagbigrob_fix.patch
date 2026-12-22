@@ -1,0 +1,177 @@
+--- sagbigrob_orig.lib	2026-12-20 18:32:31.517925427 +0000
++++ sagbigrob_fixed.lib	2026-12-20 18:33:01.396216742 +0000
+@@ -1,5 +1,5 @@
+ /////// Procedure to compute Sagbi-Groebner Bases //////
+-version="version sagbi.lib 4.4.0.3 Sep_2021 "; // $Id$
++version="version sagbigrob.lib 4.4.0.4 Dec_2026 "; // $Id$
+ category="Commutative Algebra";
+ info="
+ LIBRARY: sagbigrob.lib  Compute Sagbi-Groebner basis of an ideal of a subalgebra
+@@ -32,13 +32,15 @@
+ // For a polynomial f of subalgebra A and a finite set of polynomials I ,
+ // the following procedure compute a normal form of f with respect to I over subalgebra A.
+ 
+-proc SGNF(poly f,ideal I, ideal A)
+-"USAGE: SGNF(f,I,A); f polynomial, I ideal of subalgebra
++proc SGNF(poly f,ideal I, ideal A, list #)
++"USAGE: SGNF(f,I,A[,1]); f polynomial, I ideal of subalgebra
+                    A, A ideal (which is a finite Sagbi bases).
++                   With the optional argument 1, A is assumed to be a
++                   Sagbi basis already and sagbi(A) is not recomputed.
+ RETURN: a polynomial h: the normalform of f wrt. I in A
+ "
+ {
+-   A=sagbi(A);
++   if (size(#)==0) { A=sagbi(A); }
+    ideal G=I;
+    poly h=f;
+    poly h1,j,m,c;
+@@ -96,12 +98,12 @@
+ // This procedure compute the elements of lead(I) in the power products
+ // of leading elements of subalgebra A.
+ 
+-proc SGGS(ideal I,ideal A)
+-"USAGE: SGGS(I,A); I ideal of subalgebra, A subalgebra(which is finite sagbi basis).
++proc SGGS(ideal I,ideal A, list #)
++"USAGE: SGGS(I,A[,1]); I ideal of subalgebra, A subalgebra(which is finite sagbi basis).
+ RETURN: a list M."
+ {
+-  A=sagbi(A);
+-  def bsr=R1;
++  if (size(#)==0) { A=sagbi(A); }
++  def bsr=basering;
+   ideal B=lead(A);
+   int i;
+   ideal vars = maxideal(1);
+@@ -160,12 +162,13 @@
+ // This procedure provide the leading term generating set for syzygies of
+ // lead(I) over subalgebra A.
+ 
+-proc LTGS(ideal I,ideal A)
+-"USAGE: LTGS(I,A); I ideal of subalgebra A, A subalgebra (which is a finite sagbi basis).
++proc LTGS(ideal I,ideal A, list #)
++"USAGE: LTGS(I,A[,1]); I ideal of subalgebra A, A subalgebra (which is a finite sagbi basis).
+ RETURN: a module M."
+ {
+   def r=basering;
+-  A=sagbi(A);
++  int noSagbi = size(#);
++  if (noSagbi==0) { A=sagbi(A); }
+   ideal F=lead(I);
+   ideal B=lead(A);
+   ideal vars = maxideal(1);
+@@ -179,11 +182,23 @@
+   }
+   else
+   {
+-    execute("ring R1=("+charstr(r)+"),(y(1..m),"+varstr(r)+"),(dp(m),dp(n));");
++    // the block for the variables of r keeps the ordering of r, so that
++    // leading terms in R1 are the leading terms in r
++    list RL=ringlist(r);
++    list NV;
++    for(k=1;k<=m;k++) { NV[k]="y("+string(k)+")"; }
++    NV=NV+RL[2];
++    list NO=list(list("dp",intvec(1:m)));
++    NO=NO+RL[3];
++    RL[2]=NV;
++    RL[3]=NO;
++    def R1=ring(RL);
++    setring R1;
+     ideal I=imap(r,I);
+     ideal A=imap(r,A);
+     ideal B=lead(A);
+-    list P=SGGS(I,A);
++    list P;
++    if (noSagbi==0) { P=SGGS(I,A); } else { P=SGGS(I,A,1); }
+     int a=size(P);
+     ideal G;
+     for(k=1;k<=a;k++)
+@@ -214,12 +229,17 @@
+       {
+         qd=0;
+         gd=J[d];
+-        td=pdivi(gd,H);
+-        for(e=1;e<=c;e++)
++        // coefficients with respect to the generators G[e] = lead(I[e]),
++        // not with respect to std(G), whose generators may be fewer or
++        // in another order (e.g. when two elements of I have the same
++        // leading monomial)
++        matrix Cd=lift(G,ideal(gd));
++        for(e=1;e<=ncols(G);e++)
+         {
+-          pde=td[2][e]*gen(e);
++          pde=Cd[e,1]*gen(e);
+           qd=qd+pde;
+         }
++        kill Cd;
+         D[d]=qd;
+       }
+       Q=N,D;
+@@ -288,13 +308,14 @@
+ 
+ // Here we use LTGS(I,A) for computing S-polynomial.
+ 
+-proc SPOLY(ideal I,ideal A)
+-"USAGE: SPOLY(I,A); I ideal of subalgebra A, A subalgebra (which is a finite sagbi basis).
++proc SPOLY(ideal I,ideal A, list #)
++"USAGE: SPOLY(I,A[,1]); I ideal of subalgebra A, A subalgebra (which is a finite sagbi basis).
+ RETURN: an ideal S: S-polynomials of ideal I
+ "
+ {
+   int i,j;
+-  module P=LTGS(I,A);
++  module P;
++  if (size(#)==0) { P=LTGS(I,A); } else { P=LTGS(I,A,1); }
+   ideal S;
+   poly pij,hj;
+   vector Vj;
+@@ -337,29 +358,32 @@
+ "USAGE: SGB(I,A); I ideal of subalgebra A, A subalgebra (which is a finite sagbi basis).
+ RETURN: an ideal SB."
+ {
+-  ideal SB,oldSB;
++  // The loop ends only after a complete pass in which every S-polynomial
++  // reduces to zero.  (Previously the loop ended as soon as the last
++  // S-polynomial of a pass reduced to zero, even if earlier ones in the same
++  // pass had added new elements whose S-polynomials were never formed.)
++  ideal SB;
+   poly Red;
+   ideal T;
+-  int k,l;
+-  SB=I;
+-  while( size(SB)!=size(oldSB))
++  int k,l,added;
++  A=sagbi(A);           // computed once; A is not changed below
++  SB=simplify(I,2);     // drop zero generators, so that size(SB)=ncols(SB)
++  added=1;
++  while(added)
+   {
+-    A=sagbi(A);
+-    T=SPOLY(SB,A);
++    added=0;
++    T=SPOLY(SB,A,1);
+     l=size(T);
+-    if(l==0)
+-    {
+-      oldSB=SB;
+-    }
+-    else
++    for (k=1; k<=ncols(T);k++)
+     {
+-      for (k=1; k<=l;k++)
++      if (T[k]!=0)
+       {
+-        Red=T[k];
+-        Red=SGNF(Red,SB,A);
+-        Red;
+-        oldSB=SB;
+-        SB=SB+Red;
++        Red=SGNF(T[k],SB,A,1);
++        if (Red!=0)
++        {
++          SB=SB+Red;
++          added=1;
++        }
+       }
+     }
+   }

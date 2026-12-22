@@ -1,0 +1,15 @@
+LIB "sgbasis.lib"; system("--ticks-per-sec",1000);
+
+ring R = 0,(y,z,x),dp;
+ideal G = x2z2, y2z2, xyz2+yz, 2xy2z3+y7z7; ideal F = (x2z2)*(xyz2+yz)+(y2z2), (xyz2+yz)^2+(2xy2z3+y7z7);
+ring T = 0,(x,y,z),dp;
+ideal Theta = (x2+y)^2, (y2+z)^2, (x+z2)^2;
+int t0 = timer;
+list L = SGcomp(R, "G", "F", Theta);
+int t1 = timer;
+ideal H2 = L[1]; ideal S2 = L[2];
+"RESULT compSGB total_ms", t1-t0, "sizeH", size(H2), "sizeS", size(S2), "ring", L[3];
+write(":w K5G5_compSGB.res", "ideal SG = " + string(S2) + ";");
+execute(read("K5G5_comp.res"));
+"RESULT2 compSGB missing", sgMissing(SC, S2, HC);
+quit;

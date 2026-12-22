@@ -1,0 +1,6 @@
+LIB "sagbigrob_fixed.lib";
+ring r = 0,(x,y,z),dp;
+ideal A = x2, y2, xy+y; A = sagbi(A);
+ideal I = x2*y2+xy+y, x2*y2+2xy2-x2+y2, xy2-1/2x2-1/2xy+1/2y2-1/2y;
+module M = LTGS(I,A); print(M);
+quit;

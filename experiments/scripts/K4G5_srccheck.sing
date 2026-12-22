@@ -1,0 +1,27 @@
+LIB "sgbasis.lib"; LIB "sgcomp.lib"; system("--ticks-per-sec",1000);
+
+ring tg = 0,(x,y,z),dp;
+ideal Theta = (x2+yz)^2, (y2+xz)^2, (x+z2)^2;
+ideal LT = lead(Theta);
+ring r = 0,(x,y,z),dp;
+ideal G = x2z2, y2z2, xyz2+yz, 2xy2z3+y7z7;
+ideal F = (x2z2)*(xyz2+yz)+(y2z2), (xyz2+yz)^2+(2xy2z3+y7z7);
+int t0 = timer;
+ideal H = sagbi(G);
+int t1 = timer;
+ideal S = SGBasis(F,H);
+int t2 = timer;
+"SRCCHECK", sgCheck(S,H);
+ideal LH = lead(H); ideal LS = lead(S); int nH = size(H); int nS = size(S);
+setring tg;
+map phi = r, Theta;
+ideal HC = phi(H); ideal SC = phi(S);
+int t3 = timer;
+map mu = r, LT;
+ideal MH = mu(LH); ideal MS = mu(LS);
+// leading-monomial identity LM(h o Theta) = LM(h) o LM(Theta)
+int i; int badLM;
+for (i=1;i<=nH;i++) { if (leadmonom(HC[i]) != leadmonom(MH[i])) { badLM++; } }
+for (i=1;i<=nS;i++) { if (leadmonom(SC[i]) != leadmonom(MS[i])) { badLM++; } }
+"RESULT comp sagbi_ms", t1-t0, "sgb_ms", t2-t1, "compose_ms", t3-t2, "total_ms", t3-t0, "sizeH", nH, "sizeS", nS, "badLM", badLM;
+quit;

@@ -1,0 +1,18 @@
+LIB "sgbasis.lib"; system("--ticks-per-sec",1000);
+
+ring s = 0,(x,y,z),dp;
+ideal G = x2y4, y4z2, xy4z+y2z, 2xy6z2+y10z5; ideal F = (x2y4)*(xy4z+y2z)+(y4z2), (xy4z+y2z)^2+(2xy6z2+y10z5);
+ring r = 0,(x,y,z),dp;
+ideal Theta = x2+y, y2+z, x+z2;
+map phi = s, Theta;
+int t0 = timer;
+ideal GC = phi(G); ideal FC = phi(F);
+ideal HD = sagbi(GC);
+int t1 = timer;
+ideal SD = SGB(FC, HD);
+int t2 = timer;
+"RESULT dirSGB sagbi_ms", t1-t0, "sgb_ms", t2-t1, "total_ms", t2-t0, "sizeS", size(SD);
+execute(read("K3G6_comp.res"));
+int miss = sgMissing(SC, SD, HD);
+"RESULT2 dirSGB missing", miss;
+quit;

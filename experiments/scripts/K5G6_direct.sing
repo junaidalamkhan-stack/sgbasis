@@ -1,0 +1,19 @@
+LIB "sgbasis.lib"; LIB "sgcomp.lib"; system("--ticks-per-sec",1000);
+
+ring s = 0,(y,z,x),dp;
+ideal G = x2y4, y4z2, xy4z+y2z, 2xy6z2+y10z5;
+ideal F = (x2y4)*(xy4z+y2z)+(y4z2), (xy4z+y2z)^2+(2xy6z2+y10z5);
+ring r = 0,(x,y,z),dp;
+ideal Theta = (x2+y)^2, (y2+z)^2, (x+z2)^2;
+map phi = s, Theta;
+int t0 = timer;
+ideal GC = phi(G); ideal FC = phi(F);
+int t1 = timer;
+ideal HD = sagbi(GC);
+int t2 = timer;
+ideal SD = SGBasis(FC,HD);
+int t3 = timer;
+"RESULT direct compose_ms", t1-t0, "sagbi_ms", t2-t1, "sgb_ms", t3-t2, "total_ms", t3-t0, "sizeH", size(HD), "sizeS", size(SD);
+write(":w K5G6_direct.res", "ideal HD = " + string(HD) + ";");
+write(":a K5G6_direct.res", "ideal SD = " + string(SD) + ";");
+quit;

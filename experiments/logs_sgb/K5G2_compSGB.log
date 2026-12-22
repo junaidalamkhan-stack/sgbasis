@@ -1,0 +1,3 @@
+RESULT compSGB total_ms 40 sizeH 4 sizeS 3 ring ring (y,z,x),dp; SGB
+RESULT2 compSGB missing 0
+EXIT 0

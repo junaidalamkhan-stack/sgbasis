@@ -1,0 +1,657 @@
+[
+ {
+  "tvars": "x,y,z",
+  "tord": "dp",
+  "theta": {
+   "x": "(x2+y+z)^3",
+   "y": "(x+y2+z)^3",
+   "z": "(x+y+z2)^3"
+  },
+  "svars": [
+   "x",
+   "y",
+   "z"
+  ],
+  "sord": "dp",
+  "name": "K2G2",
+  "G": [
+   "x2z",
+   "y2",
+   "xy+y",
+   "2xy2+y3"
+  ],
+  "F": [
+   "(x2z)*(xy+y)+(y2)",
+   "(xy+y)^2+(2xy2+y3)"
+  ]
+ },
+ {
+  "tvars": "x,y,z",
+  "tord": "dp",
+  "theta": {
+   "x": "(x2+y+z)^3",
+   "y": "(x+y2+z)^3",
+   "z": "(x+y+z2)^3"
+  },
+  "svars": [
+   "x",
+   "y",
+   "z"
+  ],
+  "sord": "dp",
+  "name": "K2G3",
+  "G": [
+   "x2",
+   "y2",
+   "xy+y",
+   "2xy2+y9"
+  ],
+  "F": [
+   "(x2)*(xy+y)+(y2)",
+   "(xy+y)^2+(2xy2+y9)"
+  ]
+ },
+ {
+  "tvars": "x,y,z",
+  "tord": "dp",
+  "theta": {
+   "x": "(x2+y+z)^3",
+   "y": "(x+y2+z)^3",
+   "z": "(x+y+z2)^3"
+  },
+  "svars": [
+   "x",
+   "y",
+   "z"
+  ],
+  "sord": "dp",
+  "name": "K2G4",
+  "G": [
+   "x2",
+   "x4+x5+x6",
+   "x7",
+   "y2",
+   "y3+x8"
+  ],
+  "F": [
+   "(x2)*(x7)+(x4+x5+x6)",
+   "(x7)^2+(y2)"
+  ]
+ },
+ {
+  "tvars": "x,y,z",
+  "tord": "dp",
+  "theta": {
+   "x": "(x2+y+z)^3",
+   "y": "(x+y2+z)^3",
+   "z": "(x+y+z2)^3"
+  },
+  "svars": [
+   "x",
+   "y",
+   "z"
+  ],
+  "sord": "dp",
+  "name": "K2G5",
+  "G": [
+   "x2z2",
+   "y2z2",
+   "xyz2+yz",
+   "2xy2z3+y7z7"
+  ],
+  "F": [
+   "(x2z2)*(xyz2+yz)+(y2z2)",
+   "(xyz2+yz)^2+(2xy2z3+y7z7)"
+  ]
+ },
+ {
+  "tvars": "x,y,z",
+  "tord": "dp",
+  "theta": {
+   "x": "(x2+y+z)^3",
+   "y": "(x+y2+z)^3",
+   "z": "(x+y+z2)^3"
+  },
+  "svars": [
+   "x",
+   "y",
+   "z"
+  ],
+  "sord": "dp",
+  "name": "K2G6",
+  "G": [
+   "x2y4",
+   "y4z2",
+   "xy4z+y2z",
+   "2xy6z2+y10z5"
+  ],
+  "F": [
+   "(x2y4)*(xy4z+y2z)+(y4z2)",
+   "(xy4z+y2z)^2+(2xy6z2+y10z5)"
+  ]
+ },
+ {
+  "tvars": "x,y,z",
+  "tord": "dp",
+  "theta": {
+   "x": "x2+y",
+   "y": "y2+z",
+   "z": "x+z2"
+  },
+  "svars": [
+   "x",
+   "y",
+   "z"
+  ],
+  "sord": "dp",
+  "name": "K3G2",
+  "G": [
+   "x2z",
+   "y2",
+   "xy+y",
+   "2xy2+y3"
+  ],
+  "F": [
+   "(x2z)*(xy+y)+(y2)",
+   "(xy+y)^2+(2xy2+y3)"
+  ]
+ },
+ {
+  "tvars": "x,y,z",
+  "tord": "dp",
+  "theta": {
+   "x": "x2+y",
+   "y": "y2+z",
+   "z": "x+z2"
+  },
+  "svars": [
+   "x",
+   "y",
+   "z"
+  ],
+  "sord": "dp",
+  "name": "K3G3",
+  "G": [
+   "x2",
+   "y2",
+   "xy+y",
+   "2xy2+y9"
+  ],
+  "F": [
+   "(x2)*(xy+y)+(y2)",
+   "(xy+y)^2+(2xy2+y9)"
+  ]
+ },
+ {
+  "tvars": "x,y,z",
+  "tord": "dp",
+  "theta": {
+   "x": "x2+y",
+   "y": "y2+z",
+   "z": "x+z2"
+  },
+  "svars": [
+   "x",
+   "y",
+   "z"
+  ],
+  "sord": "dp",
+  "name": "K3G4",
+  "G": [
+   "x2",
+   "x4+x5+x6",
+   "x7",
+   "y2",
+   "y3+x8"
+  ],
+  "F": [
+   "(x2)*(x7)+(x4+x5+x6)",
+   "(x7)^2+(y2)"
+  ]
+ },
+ {
+  "tvars": "x,y,z",
+  "tord": "dp",
+  "theta": {
+   "x": "x2+y",
+   "y": "y2+z",
+   "z": "x+z2"
+  },
+  "svars": [
+   "x",
+   "y",
+   "z"
+  ],
+  "sord": "dp",
+  "name": "K3G5",
+  "G": [
+   "x2z2",
+   "y2z2",
+   "xyz2+yz",
+   "2xy2z3+y7z7"
+  ],
+  "F": [
+   "(x2z2)*(xyz2+yz)+(y2z2)",
+   "(xyz2+yz)^2+(2xy2z3+y7z7)"
+  ]
+ },
+ {
+  "tvars": "x,y,z",
+  "tord": "dp",
+  "theta": {
+   "x": "x2+y",
+   "y": "y2+z",
+   "z": "x+z2"
+  },
+  "svars": [
+   "x",
+   "y",
+   "z"
+  ],
+  "sord": "dp",
+  "name": "K3G6",
+  "G": [
+   "x2y4",
+   "y4z2",
+   "xy4z+y2z",
+   "2xy6z2+y10z5"
+  ],
+  "F": [
+   "(x2y4)*(xy4z+y2z)+(y4z2)",
+   "(xy4z+y2z)^2+(2xy6z2+y10z5)"
+  ]
+ },
+ {
+  "tvars": "x,y,z",
+  "tord": "dp",
+  "theta": {
+   "x": "(x2+yz)^2",
+   "y": "(y2+xz)^2",
+   "z": "(x+z2)^2"
+  },
+  "svars": [
+   "x",
+   "y",
+   "z"
+  ],
+  "sord": "dp",
+  "name": "K4G2",
+  "G": [
+   "x2z",
+   "y2",
+   "xy+y",
+   "2xy2+y3"
+  ],
+  "F": [
+   "(x2z)*(xy+y)+(y2)",
+   "(xy+y)^2+(2xy2+y3)"
+  ]
+ },
+ {
+  "tvars": "x,y,z",
+  "tord": "dp",
+  "theta": {
+   "x": "(x2+yz)^2",
+   "y": "(y2+xz)^2",
+   "z": "(x+z2)^2"
+  },
+  "svars": [
+   "x",
+   "y",
+   "z"
+  ],
+  "sord": "dp",
+  "name": "K4G3",
+  "G": [
+   "x2",
+   "y2",
+   "xy+y",
+   "2xy2+y9"
+  ],
+  "F": [
+   "(x2)*(xy+y)+(y2)",
+   "(xy+y)^2+(2xy2+y9)"
+  ]
+ },
+ {
+  "tvars": "x,y,z",
+  "tord": "dp",
+  "theta": {
+   "x": "(x2+yz)^2",
+   "y": "(y2+xz)^2",
+   "z": "(x+z2)^2"
+  },
+  "svars": [
+   "x",
+   "y",
+   "z"
+  ],
+  "sord": "dp",
+  "name": "K4G4",
+  "G": [
+   "x2",
+   "x4+x5+x6",
+   "x7",
+   "y2",
+   "y3+x8"
+  ],
+  "F": [
+   "(x2)*(x7)+(x4+x5+x6)",
+   "(x7)^2+(y2)"
+  ]
+ },
+ {
+  "tvars": "x,y,z",
+  "tord": "dp",
+  "theta": {
+   "x": "(x2+yz)^2",
+   "y": "(y2+xz)^2",
+   "z": "(x+z2)^2"
+  },
+  "svars": [
+   "x",
+   "y",
+   "z"
+  ],
+  "sord": "dp",
+  "name": "K4G5",
+  "G": [
+   "x2z2",
+   "y2z2",
+   "xyz2+yz",
+   "2xy2z3+y7z7"
+  ],
+  "F": [
+   "(x2z2)*(xyz2+yz)+(y2z2)",
+   "(xyz2+yz)^2+(2xy2z3+y7z7)"
+  ]
+ },
+ {
+  "tvars": "x,y,z",
+  "tord": "dp",
+  "theta": {
+   "x": "(x2+yz)^2",
+   "y": "(y2+xz)^2",
+   "z": "(x+z2)^2"
+  },
+  "svars": [
+   "x",
+   "y",
+   "z"
+  ],
+  "sord": "dp",
+  "name": "K4G6",
+  "G": [
+   "x2y4",
+   "y4z2",
+   "xy4z+y2z",
+   "2xy6z2+y10z5"
+  ],
+  "F": [
+   "(x2y4)*(xy4z+y2z)+(y4z2)",
+   "(xy4z+y2z)^2+(2xy6z2+y10z5)"
+  ]
+ },
+ {
+  "tvars": "x,y,z",
+  "tord": "dp",
+  "theta": {
+   "x": "(x+z2)^2",
+   "y": "(x2+y)^2",
+   "z": "(y2+z)^2"
+  },
+  "svars": [
+   "y",
+   "z",
+   "x"
+  ],
+  "sord": "dp",
+  "name": "K5G2",
+  "G": [
+   "x2z",
+   "y2",
+   "xy+y",
+   "2xy2+y3"
+  ],
+  "F": [
+   "(x2z)*(xy+y)+(y2)",
+   "(xy+y)^2+(2xy2+y3)"
+  ]
+ },
+ {
+  "tvars": "x,y,z",
+  "tord": "dp",
+  "theta": {
+   "x": "(x+z2)^2",
+   "y": "(x2+y)^2",
+   "z": "(y2+z)^2"
+  },
+  "svars": [
+   "y",
+   "z",
+   "x"
+  ],
+  "sord": "dp",
+  "name": "K5G3",
+  "G": [
+   "x2",
+   "y2",
+   "xy+y",
+   "2xy2+y9"
+  ],
+  "F": [
+   "(x2)*(xy+y)+(y2)",
+   "(xy+y)^2+(2xy2+y9)"
+  ]
+ },
+ {
+  "tvars": "x,y,z",
+  "tord": "dp",
+  "theta": {
+   "x": "(x+z2)^2",
+   "y": "(x2+y)^2",
+   "z": "(y2+z)^2"
+  },
+  "svars": [
+   "y",
+   "z",
+   "x"
+  ],
+  "sord": "dp",
+  "name": "K5G4",
+  "G": [
+   "x2",
+   "x4+x5+x6",
+   "x7",
+   "y2",
+   "y3+x8"
+  ],
+  "F": [
+   "(x2)*(x7)+(x4+x5+x6)",
+   "(x7)^2+(y2)"
+  ]
+ },
+ {
+  "tvars": "x,y,z",
+  "tord": "dp",
+  "theta": {
+   "x": "(x+z2)^2",
+   "y": "(x2+y)^2",
+   "z": "(y2+z)^2"
+  },
+  "svars": [
+   "y",
+   "z",
+   "x"
+  ],
+  "sord": "dp",
+  "name": "K5G5",
+  "G": [
+   "x2z2",
+   "y2z2",
+   "xyz2+yz",
+   "2xy2z3+y7z7"
+  ],
+  "F": [
+   "(x2z2)*(xyz2+yz)+(y2z2)",
+   "(xyz2+yz)^2+(2xy2z3+y7z7)"
+  ]
+ },
+ {
+  "tvars": "x,y,z",
+  "tord": "dp",
+  "theta": {
+   "x": "(x+z2)^2",
+   "y": "(x2+y)^2",
+   "z": "(y2+z)^2"
+  },
+  "svars": [
+   "y",
+   "z",
+   "x"
+  ],
+  "sord": "dp",
+  "name": "K5G6",
+  "G": [
+   "x2y4",
+   "y4z2",
+   "xy4z+y2z",
+   "2xy6z2+y10z5"
+  ],
+  "F": [
+   "(x2y4)*(xy4z+y2z)+(y4z2)",
+   "(xy4z+y2z)^2+(2xy6z2+y10z5)"
+  ]
+ },
+ {
+  "tvars": "z,x,y",
+  "tord": "lp",
+  "theta": {
+   "x": "z+x2",
+   "y": "y",
+   "z": "x+y3"
+  },
+  "svars": [
+   "x",
+   "z",
+   "y"
+  ],
+  "sord": "lp",
+  "name": "K6G2",
+  "G": [
+   "x2z",
+   "y2",
+   "xy+y",
+   "2xy2+y3"
+  ],
+  "F": [
+   "(x2z)*(xy+y)+(y2)",
+   "(xy+y)^2+(2xy2+y3)"
+  ]
+ },
+ {
+  "tvars": "z,x,y",
+  "tord": "lp",
+  "theta": {
+   "x": "z+x2",
+   "y": "y",
+   "z": "x+y3"
+  },
+  "svars": [
+   "x",
+   "z",
+   "y"
+  ],
+  "sord": "lp",
+  "name": "K6G3",
+  "G": [
+   "x2",
+   "y2",
+   "xy+y",
+   "2xy2+y9"
+  ],
+  "F": [
+   "(x2)*(xy+y)+(y2)",
+   "(xy+y)^2+(2xy2+y9)"
+  ]
+ },
+ {
+  "tvars": "z,x,y",
+  "tord": "lp",
+  "theta": {
+   "x": "z+x2",
+   "y": "y",
+   "z": "x+y3"
+  },
+  "svars": [
+   "x",
+   "z",
+   "y"
+  ],
+  "sord": "lp",
+  "name": "K6G4",
+  "G": [
+   "x2",
+   "x4+x5+x6",
+   "x7",
+   "y2",
+   "y3+x8"
+  ],
+  "F": [
+   "(x2)*(x7)+(x4+x5+x6)",
+   "(x7)^2+(y2)"
+  ]
+ },
+ {
+  "tvars": "z,x,y",
+  "tord": "lp",
+  "theta": {
+   "x": "z+x2",
+   "y": "y",
+   "z": "x+y3"
+  },
+  "svars": [
+   "x",
+   "z",
+   "y"
+  ],
+  "sord": "lp",
+  "name": "K6G5",
+  "G": [
+   "x2z2",
+   "y2z2",
+   "xyz2+yz",
+   "2xy2z3+y7z7"
+  ],
+  "F": [
+   "(x2z2)*(xyz2+yz)+(y2z2)",
+   "(xyz2+yz)^2+(2xy2z3+y7z7)"
+  ]
+ },
+ {
+  "tvars": "z,x,y",
+  "tord": "lp",
+  "theta": {
+   "x": "z+x2",
+   "y": "y",
+   "z": "x+y3"
+  },
+  "svars": [
+   "x",
+   "z",
+   "y"
+  ],
+  "sord": "lp",
+  "name": "K6G6",
+  "G": [
+   "x2y4",
+   "y4z2",
+   "xy4z+y2z",
+   "2xy6z2+y10z5"
+  ],
+  "F": [
+   "(x2y4)*(xy4z+y2z)+(y4z2)",
+   "(xy4z+y2z)^2+(2xy6z2+y10z5)"
+  ]
+ }
+]
