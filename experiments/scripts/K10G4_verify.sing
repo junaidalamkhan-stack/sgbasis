@@ -1,0 +1,15 @@
+LIB "sgbasis.lib"; system("--ticks-per-sec",1000);
+ring s = 0,(x,y,z),dp;
+ideal F = (x2)*(x7)+(x4+x5+x6), (x7)^2+(y2); execute(read("res/K10G4_src.res"));
+ring r = 0,(x,y,z),dp; ideal Theta = (x+z3)^3, (x2+y)^2, y2+z; map phi = s, Theta; ideal HC = phi(H); ideal SC = phi(S); ideal FC = phi(F);
+execute(read("res/K10G4_direct.res"));
+int i; int b1, b4, b5, b6, b7;
+for (i=1;i<=size(HD);i++) { if (algebra_containment(leadmonom(HD[i]), lead(HC)) == 0) { b1++; } }
+for (i=1;i<=size(HC);i++) { if (algebra_containment(leadmonom(HC[i]), lead(HD)) == 0) { b1++; } }
+int b2 = sgCheck(SC, HD); int b3 = sgCheck(SD, HD); sgSetup(HD);
+for (i=1;i<=size(SD);i++) { if (sgTopReduce(SD[i], SC, HD) != 0) { b4++; } }
+for (i=1;i<=size(FC);i++) { if (sgTopReduce(FC[i], SC, HD) != 0) { b5++; } }
+for (i=1;i<=size(SC);i++) { if (sgTopReduce(SC[i], SD, HD) != 0) { b6++; } }
+b7 = sgMissing(SC, SD, HD) + sgMissing(SD, SC, HD) + (size(SC) != size(SD));
+"VERIFY initalg", b1, "certSC", b2, "certSD", b3, "SDinSC", b4, "FCinSC", b5, "SCinSD", b6, "LMsets", b7;
+quit;

@@ -1,18 +1,12 @@
 LIB "sgbasis.lib"; system("--ticks-per-sec",1000);
-
 ring s = 0,(x,y,z),dp;
 ideal G = x2z2, y2z2, xyz2+yz, 2xy2z3+y7z7; ideal F = (x2z2)*(xyz2+yz)+(y2z2), (xyz2+yz)^2+(2xy2z3+y7z7);
 ring r = 0,(x,y,z),dp;
 ideal Theta = (x2+yz)^2, (y2+xz)^2, (x+z2)^2;
-map phi = s, Theta;
-int t0 = timer;
-ideal GC = phi(G); ideal FC = phi(F);
-ideal HD = sagbi(GC);
-int t1 = timer;
-ideal SD = SGB(FC, HD);
-int t2 = timer;
-"RESULT dirSGB sagbi_ms", t1-t0, "sgb_ms", t2-t1, "total_ms", t2-t0, "sizeS", size(SD);
-execute(read("K4G5_comp.res"));
-int miss = sgMissing(SC, SD, HD);
-"RESULT2 dirSGB missing", miss;
+map phi = s, Theta; int t0 = timer; ideal GC = phi(G); ideal FC = phi(F); int t1 = timer;
+ideal HD = sagbi(GC); int t2 = timer; "PHASE sagbi_ms", t2-t1;
+ideal SD = SGB(FC,HD); int t3 = timer;
+"RESULT dirSGB compose_ms", t1-t0, "sagbi_ms", t2-t1, "sgb_ms", t3-t2, "total_ms", t3-t0, "sizeS", size(SD);
+execute(read("res/K4G5_lead.res"));
+"CHECK missing", sgMissing(LSC, SD, HD), "minimal", size(LSC);
 quit;

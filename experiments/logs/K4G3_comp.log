@@ -1,2 +1,5 @@
-RESULT comp sagbi_ms 150 sgb_ms 560 compose_ms 0 total_ms 710 sizeH 13 sizeS 4 badLM 0
+RESULT comp sagbi_ms 330 sgb_ms 1280 compose_ms 0 total_ms 1610 sizeH 13 sizeS 4
+CHECK badLM 0
+CERT 0,0,0,0,0,0
+MAXRSS_KB 15008 CPU_s 2.58 ELAPSED_s 2.62
 EXIT 0

@@ -1,28 +1,18 @@
-LIB "sgbasis.lib"; LIB "sgcomp.lib"; system("--ticks-per-sec",1000);
-
+LIB "sgbasis.lib"; system("--ticks-per-sec",1000);
 ring tg = 0,(x,y,z),lp;
 ideal Theta = (xy+y2+z+1)^2, (xz+y2+z)^2, (x+y+z+1)^2;
-ideal LT = lead(Theta);
 ring r = 0,(y,z,x),Dp;
 ideal G = x2y4, y4z2, xy4z+y2z, 2xy6z2+y10z5;
 ideal F = (x2y4)*(xy4z+y2z)+(y4z2), (xy4z+y2z)^2+(2xy6z2+y10z5);
-int t0 = timer;
-ideal H = sagbi(G);
-int t1 = timer;
-ideal S = SGBasis(F,H);
-int t2 = timer;
-ideal LH = lead(H); ideal LS = lead(S); int nH = size(H); int nS = size(S);
-setring tg;
-map phi = r, Theta;
-ideal HC = phi(H); ideal SC = phi(S);
-int t3 = timer;
-map mu = r, LT;
-ideal MH = mu(LH); ideal MS = mu(LS);
-// leading-monomial identity LM(h o Theta) = LM(h) o LM(Theta)
-int i; int badLM;
-for (i=1;i<=nH;i++) { if (leadmonom(HC[i]) != leadmonom(MH[i])) { badLM++; } }
-for (i=1;i<=nS;i++) { if (leadmonom(SC[i]) != leadmonom(MS[i])) { badLM++; } }
-"RESULT comp sagbi_ms", t1-t0, "sgb_ms", t2-t1, "compose_ms", t3-t2, "total_ms", t3-t0, "sizeH", nH, "sizeS", nS, "badLM", badLM;
-write(":w K7G6_comp.res", "ideal HC = " + string(HC) + ";");
-write(":a K7G6_comp.res", "ideal SC = " + string(SC) + ";");
+int t0 = timer; ideal H = sagbi(G); int t1 = timer; ideal S = SGBasis(F,H); int t2 = timer;
+setring tg; map phi = r, Theta; ideal HC = phi(H); ideal SC = phi(S); int t3 = timer;
+"RESULT comp sagbi_ms", t1-t0, "sgb_ms", t2-t1, "compose_ms", t3-t2, "total_ms", t3-t0, "sizeH", size(HC), "sizeS", size(SC);
+ideal LT = lead(Theta); map mu = r, LT; setring r; ideal LH = lead(H); ideal LS = lead(S); setring tg;
+ideal MH = mu(LH); ideal MS = mu(LS); int i; int badLM;
+for (i=1;i<=size(HC);i++) { if (leadmonom(HC[i]) != leadmonom(MH[i])) { badLM++; } }
+for (i=1;i<=size(SC);i++) { if (leadmonom(SC[i]) != leadmonom(MS[i])) { badLM++; } }
+"CHECK badLM", badLM;
+write(":w res/K7G6_lead.res", "ideal LHC = " + string(lead(HC)) + "; ideal LSC = " + string(lead(SC)) + ";");
+setring r; write(":w res/K7G6_src.res", "ideal H = " + string(H) + "; ideal S = " + string(S) + ";");
+intvec c = sgCertify(G,F,H,S); "CERT", c;
 quit;

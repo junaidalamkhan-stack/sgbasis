@@ -1,2 +1,4 @@
-RESULT direct compose_ms 0 sagbi_ms 0 sgb_ms 1640 total_ms 1640 sizeH 6 sizeS 8
+PHASE sagbi_ms 10 sizeH 6
+RESULT direct compose_ms 0 sagbi_ms 10 sgb_ms 3290 total_ms 3300 sizeH 6 sizeS 8
+MAXRSS_KB 13764 CPU_s 3.32 ELAPSED_s 3.39
 EXIT 0

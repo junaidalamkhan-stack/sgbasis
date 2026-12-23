@@ -1,1 +1,7 @@
-EXIT 137
+Flint exception (General error):
+    Unable to allocate memory (1612709888).
+Segment fault/Bus error occurred at 18f1 because of 246 (r:1798021784)
+   ? error occurred in or before sagbi.lib::sagbiConstruction line 471: `    spolynomialsNew=simplify(phi(algebraicRelationsNew),6);`
+   skipping text from `6` error at token `)`
+MAXRSS_KB 2860580 CPU_s 36.09 SYS_s 1.76 ELAPSED_s 37.92
+EXIT 0

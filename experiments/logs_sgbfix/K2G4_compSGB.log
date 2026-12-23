@@ -1,3 +1,4 @@
-RESULT compSGB total_ms 13000 sizeH 5 sizeS 19 ring ring (x,y,z),dp; SGB
-RESULT2 compSGB missing 0
+RESULT compSGB sagbi_ms 10 sgb_ms 14820 compose_ms 790 total_ms 15620 sizeS 19
+CHECK missing 0 minimal 6
+MAXRSS_KB 77496 CPU_s 15.41 ELAPSED_s 15.94
 EXIT 0

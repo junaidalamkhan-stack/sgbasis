@@ -1,3 +1,4 @@
-
-halt 1
-EXIT 124
+Singular error: no more memory
+halt 14
+MAXRSS_KB 4376816 CPU_s 272.59 SYS_s 8.36 ELAPSED_s 282.42
+EXIT 14

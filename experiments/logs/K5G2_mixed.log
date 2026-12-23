@@ -1,0 +1,4 @@
+RESULT mixed compose_ms 0 sgb_ms 0 sizeS 3
+CHECK missing 0 0
+MAXRSS_KB 12428 CPU_s 0.03 ELAPSED_s 0.03
+EXIT 0

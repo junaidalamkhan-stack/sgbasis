@@ -1,28 +1,17 @@
-LIB "sgbasis.lib"; LIB "sgcomp.lib"; system("--ticks-per-sec",1000);
-
+LIB "sgbasis.lib"; system("--ticks-per-sec",1000);
 ring s = 0,(x,y,z),dp;
+ideal G = x2z2, y2z2, xyz2+yz, 2xy2z3+y7z7;
 ideal F = (x2z2)*(xyz2+yz)+(y2z2), (xyz2+yz)^2+(2xy2z3+y7z7);
-ring r = 0,(x,y,z),dp;
-ideal Theta = x2+y, y2+z, x+z2;
-map phi = s, Theta; ideal FC = phi(F);
-execute(read("K3G5_comp.res")); execute(read("K3G5_direct.res"));
-int i; int b1, b2, b3, b4, b5, b6, b7;
-// (1) the two SAGBI bases have the same initial algebra
+execute(read("res/K3G5_src.res"));
+ring r = 0,(x,y,z),dp; ideal Theta = x2+y, y2+z, x+z2; map phi = s, Theta; ideal HC = phi(H); ideal SC = phi(S); ideal FC = phi(F);
+execute(read("res/K3G5_direct.res"));
+int i; int b1, b4, b5, b6, b7;
 for (i=1;i<=size(HD);i++) { if (algebra_containment(leadmonom(HD[i]), lead(HC)) == 0) { b1++; } }
 for (i=1;i<=size(HC);i++) { if (algebra_containment(leadmonom(HC[i]), lead(HD)) == 0) { b1++; } }
-// (2) SG-basis certificates: all S-polynomials top-reduce to zero
-b2 = sgCheck(SC, HD);
-b3 = sgCheck(SD, HD);
-// (3) the same ideal of B: SD, FC reduce to zero by SC, and SC by SD
-sgSetup(HD);
+int b2 = sgCheck(SC, HD); int b3 = sgCheck(SD, HD); sgSetup(HD);
 for (i=1;i<=size(SD);i++) { if (sgTopReduce(SD[i], SC, HD) != 0) { b4++; } }
 for (i=1;i<=size(FC);i++) { if (sgTopReduce(FC[i], SC, HD) != 0) { b5++; } }
 for (i=1;i<=size(SC);i++) { if (sgTopReduce(SC[i], SD, HD) != 0) { b6++; } }
-// (4) the minimal SG-bases have the same leading monomials
-ideal L1, L2;
-for (i=1;i<=size(SC);i++) { L1[i] = leadmonom(SC[i]); }
-for (i=1;i<=size(SD);i++) { L2[i] = leadmonom(SD[i]); }
-L1 = sort(L1)[1]; L2 = sort(L2)[1];
-if (size(L1) != size(L2)) { b7 = 1; } else { for (i=1;i<=size(L1);i++) { if (L1[i] != L2[i]) { b7++; } } }
+b7 = sgMissing(SC, SD, HD) + sgMissing(SD, SC, HD) + (size(SC) != size(SD));
 "VERIFY initalg", b1, "certSC", b2, "certSD", b3, "SDinSC", b4, "FCinSC", b5, "SCinSD", b6, "LMsets", b7;
 quit;

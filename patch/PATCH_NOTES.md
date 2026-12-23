@@ -42,7 +42,7 @@ https://github.com/Singular/Singular/blob/spielwiese/Singular/LIB/sagbigrob.lib
     6 elements and lacks no leading monomial (`sgMissing` = 0, against
     `SGBasis` of sgbasis.lib). The criterion check (`sgCheck`) gives 0.
   - The two documented examples of the library give complete bases.
-- Paper, Table 2: all 35 examples rerun. Every output that finished is complete.
+- Paper, Table 6: the examples of Table 5 rerun. Every output that finished is complete.
   - Before the fix, 7 composed outputs and 1 direct output were incomplete.
   - The lex run Θ6,G2 that ran out of memory now finishes in 0.08 s.
 

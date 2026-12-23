@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite the accompanying manuscript."
 title: "sgbasis: SAGBI-Groebner bases under composition with induced monomial orders (SINGULAR library and experiments)"
-version: "1.0"
-date-released: "2026-12-22"
+version: "1.1"
+date-released: "2026-12-23"
 license: GPL-3.0-or-later
 repository-code: "https://github.com/junaidalamkhan-stack/sgbasis"
 authors:

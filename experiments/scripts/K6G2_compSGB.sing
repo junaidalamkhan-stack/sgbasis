@@ -1,15 +1,11 @@
 LIB "sgbasis.lib"; system("--ticks-per-sec",1000);
-
 ring R = 0,(x,z,y),dp;
 ideal G = x2z, y2, xy+y, 2xy2+y3; ideal F = (x2z)*(xy+y)+(y2), (xy+y)^2+(2xy2+y3);
 ring T = 0,(z,x,y),lp;
 ideal Theta = z+x2, x+y3, y;
-int t0 = timer;
 list L = SGcomp(R, "G", "F", Theta);
-int t1 = timer;
-ideal H2 = L[1]; ideal S2 = L[2];
-"RESULT compSGB total_ms", t1-t0, "sizeH", size(H2), "sizeS", size(S2), "ring", L[3];
-write(":w K6G2_compSGB.res", "ideal SG = " + string(S2) + ";");
-execute(read("K6G2_comp.res"));
-"RESULT2 compSGB missing", sgMissing(SC, S2, HC);
+ideal S2 = L[2]; intvec tm = L[4];
+"RESULT compSGB sagbi_ms", tm[1], "sgb_ms", tm[2], "compose_ms", tm[3], "total_ms", sum(tm), "sizeS", size(S2);
+execute(read("res/K6G2_lead.res"));
+"CHECK missing", sgMissing(LSC, S2, LHC), "minimal", size(LSC);
 quit;

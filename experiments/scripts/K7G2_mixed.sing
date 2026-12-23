@@ -1,0 +1,13 @@
+LIB "sgbasis.lib"; system("--ticks-per-sec",1000);
+ring tg = 0,(x,y,z),lp;
+ideal Theta = (xy+y2+z+1)^2, (xz+y2+z)^2, (x+y+z+1)^2;
+ring r = 0,(y,z,x),Dp;
+ideal G = x2z, y2, xy+y, 2xy2+y3;
+ideal F = (x2z)*(xy+y)+(y2), (xy+y)^2+(2xy2+y3);
+execute(read("res/K7G2_src.res"));
+setring tg; map phi = r, Theta; int t0 = timer; ideal HC = phi(H); ideal FC = phi(F); int t1 = timer;
+ideal ST = SGBasis(FC, HC); int t2 = timer;
+"RESULT mixed compose_ms", t1-t0, "sgb_ms", t2-t1, "sizeS", size(ST);
+execute(read("res/K7G2_lead.res"));
+"CHECK missing", sgMissing(LSC, ST, LHC), sgMissing(ST, LSC, LHC);
+quit;

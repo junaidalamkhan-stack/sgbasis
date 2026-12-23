@@ -1,3 +1,5 @@
-RESULT dirSGB sagbi_ms 0 sgb_ms 110 total_ms 110 sizeS 4
-RESULT2 dirSGB missing 0
+PHASE sagbi_ms 0
+RESULT dirSGB compose_ms 0 sagbi_ms 0 sgb_ms 120 total_ms 120 sizeS 4
+CHECK missing 0 minimal 4
+MAXRSS_KB 13864 CPU_s 0.14 ELAPSED_s 0.14
 EXIT 0

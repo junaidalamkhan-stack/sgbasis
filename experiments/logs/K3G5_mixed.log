@@ -1,0 +1,4 @@
+RESULT mixed compose_ms 10 sgb_ms 2070 sizeS 4
+CHECK missing 0 0
+MAXRSS_KB 24476 CPU_s 2.09 ELAPSED_s 2.12
+EXIT 0

@@ -8,28 +8,29 @@ Let Θ = (θ1,…,θn) be polynomials in T = K[y1,…,ym] with a monomial order 
 
 - the procedures the paper uses;
 - a corrected `sagbigrob.lib`;
-- the scripts and logs behind Tables 1–3.
+- the scripts and logs behind Tables 3–6.
 
-Tested with Singular 4.3.2.
+Tested with Singular 4.3.2. This is version 1.1; see [CHANGES.md](CHANGES.md).
 
 ## Layout
 
 | Path | Content |
 |---|---|
-| `lib/sgbasis.lib` | `SGBasis` (certified completion procedure), `sgCheck` (syzygy criterion), `sgMissing`, `sgMember`, `sgPairLambdas`, `sgSameOrder`, `sgInducedRing`, `SGcomp` (compute in the source ring with the induced order, then compose). This copy loads the distributed `sagbigrob.lib`. |
+| `lib/sgbasis.lib` | `SGBasis` (completion procedure; optional tests of the input), `sgCheck` (criterion on S-polynomials), `sgSagbiCheck` (criterion for SAGBI bases), `sgCertify` (all source checks at once), `sgMissing`, `sgMember`, `sgPairLambdas`, `sgSameOrder`, `sgInducedRing`, `sgMonComp` (monomial substitution, for any induced order), `SGcomp` (compute for the induced order, then compose). This copy loads the distributed `sagbigrob.lib`. |
 | `lib/sgcomp.lib` | Helper library from [sgcomp](https://github.com/junaidalamkhan-stack/sgcomp): order matrices and exponent matrices. |
 | `patch/sagbigrob_fixed.lib` | Corrected `sagbigrob.lib` (v4.4.0.4): `SGB` stopping test, `LTGS` ordering and coefficient indexing, no global ring `r` needed. See `PATCH_NOTES.md`. |
 | `patch/sagbigrob_fix.patch` | Unified diff against `Singular/LIB/sagbigrob.lib` (spielwiese). |
-| `patch/sgbasis.lib` | The same `sgbasis.lib`, loading `sagbigrob_fixed.lib` (used for Table 2). |
+| `patch/sgbasis.lib` | The same `sgbasis.lib`, loading `sagbigrob_fixed.lib` (used for Table 6). |
 | `patch/test_*.sing` | Tests of the corrections. |
-| `examples/` | `SGcomp_example.sing`; `paper_examples.sing` (Examples 4.2 and 4.3 and Remark 5.1 of the paper); checks of `sagbi` under weighted and matrix orderings. |
-| `experiments/` | The 35 examples (Θ2–Θ8 × G2–G6): `examples4.json` and `examples5.json`, the generators `gen2.py` and `gen3.py`, `scripts/`, `logs*/`, `results*.csv`, and `ordcheck.py` with `ordcheck.out`. |
+| `examples/` | `SGcomp_example.sing`; `paper_examples.sing` (Examples 4.2 and 4.3 and Remark 5.1 of the paper); `checks_v1.1.sing` with its output (incomplete `H`, order test, a weighted induced order, the scalar κ(λ)); checks of `sagbi` under weighted and matrix orderings. |
+| `experiments/` | The 50 examples (Θ2–Θ11 × G2–G6): data (`examples*.json`), generators (`gen_rev.py`, `examples_w.py`), `scripts/`, `logs*/`, `results*.csv`, `run.sh`, `maketables.py`, and `ordcheck/`. |
+| `archive_v1.0/` | Scripts, logs and tables of version 1.0 (first series of runs, 580 s of elapsed time per run). |
 
 ## Usage
 
 ```sh
-export SINGULARPATH=$PWD/lib:            # original sagbigrob.lib
-# export SINGULARPATH=$PWD/patch:$PWD/lib:   # corrected sagbigrob.lib
+export SINGULARPATH=$PWD/lib             # original sagbigrob.lib
+# export SINGULARPATH=$PWD/patch:$PWD/lib   # corrected sagbigrob.lib
 Singular -q examples/SGcomp_example.sing
 ```
 
@@ -42,17 +43,20 @@ ring T = 0,(x,y,z),lp;  ideal Theta = x+y+z+1, xy+y2+z+1, xz+y2+z;
 list L = SGcomp(R, "G", "F", Theta, "SGBasis");   // L[1]: SAGBI basis of A∘Θ, L[2]: SG-basis of I∘Θ
 ```
 
-`SGcomp` finds a `dp`, `Dp` or `lp` ordering on a permutation of the source variables that equals the induced order W·E, and raises an error if none exists or if rank E < n. Do not use weighted or matrix orderings with `sagbi` of `sagbi.lib` 4.3.2: it can return wrong answers there (see `examples/sagbi_weighted_orders.sing`).
+`SGcomp` looks for a `dp`, `Dp` or `lp` ordering on a permutation of the source variables that equals the induced order W·E. If there is none, it computes with the monomial substitution LM(Θ) in the target ring (`sgMonComp`). It raises an error if rank E < n. Do not use weighted or matrix orderings with `sagbi` of `sagbi.lib` 4.3.2: it can return wrong answers there (see `examples/sagbi_weighted_orders.sing`).
+
+`SGBasis(F, H)` assumes that `H` is a SAGBI basis and that `F` lies in K[H]. `SGBasis(F, H, 1)` tests both and stops with an error if a test fails.
 
 ## Reproducing the tables
 
-Run the scripts from `experiments/scripts/` with `SINGULARPATH` set as above. Each one prints `RESULT …` lines with CPU times in ms.
+From `experiments/`, `./run.sh NAME KIND LIBDIR LOGDIR` starts one Singular process with a CPU limit (`CPU=900` seconds) and an address-space limit (`MEMKB=4400000`), and writes `LOGDIR/NAME_KIND.log`. `LIBDIR` is the folder with the libraries, relative to the parent folder: `lib` or `patch`. The log of a run contains the CPU times in ms, the peak memory and the exit code.
 
-- **Table 3** (certified): `K*_comp.sing`, `K*_direct.sing`, `K*_verify.sing`. Run `*_comp.sing` before `*_verify.sing`, because it writes the `.res` files that the verification reads.
-- **Tables 1 and 2**: `K*_compSGB.sing` and `K*_dirSGB.sing`. Use `lib/` for Table 1 and `patch/` for Table 2.
-- **Order checks**: `K*_order.sing` and `ordcheck.py`, which gives "35 SAME ORDER". Run `K*_srccheck.sing` to certify the source SG-bases.
+- **Tables 3 and 4**: `K*_comp.sing` (Θ2–Θ8) and `K*_wcomp.sing` (Θ9–Θ11), `K*_mixed.sing`, `K*_direct.sing`; then `K*_verify.sing` compares the results in the target ring. Run the comp script first, because the others read the files that it writes to `res/`. The lines `CERT` give the six failure counts of `sgCertify`.
+- **Tables 5 and 6**: `K*_compSGB.sing` and `K*_dirSGB.sing`, with `lib` (logs in `logs_sgb/`) for Table 5 and `patch` (logs in `logs_sgbfix/`) for Table 6.
+- **Order checks**: `ordcheck/ordcheck.py` runs `ordcheck/K*_order.sing`; the output `ordcheck.out` has 35 lines "SAME ORDER".
+- `python3 maketables.py ../archive_v1.0/experiments OUTDIR` turns the logs into the LaTeX tables and the CSV files.
 
-The limit is 580 s of CPU time per run. The `.res` intermediate files (up to 100 MB) are not included.
+The intermediate `.res` files are not included.
 
 ## License
 

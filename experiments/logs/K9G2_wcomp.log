@@ -1,0 +1,7 @@
+NATIVE 
+WE 2,2,3,0,0,-3,0,-1,0 
+RESULT wcomp sagbi_ms 0 sgb_ms 20 compose_ms 0 total_ms 20 sizeH 4 sizeS 4
+CHECK badLM 0
+CERT 0,0,0,0,0,0
+MAXRSS_KB 11848 CPU_s 0.12 ELAPSED_s 0.12
+EXIT 0

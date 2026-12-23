@@ -1,3 +1,14 @@
-
-halt 1
-EXIT 124
+Flint exception (General error):
+    Unable to allocate memory (806354944).
+Segment fault/Bus error occurred at 16ba because of 246 (r:1798020957)
+Flint exception (General error):
+    Unable to allocate memory (8).
+Segment fault/Bus error occurred at 16ba because of 246 (r:1798020957)
+Flint exception (General error):
+    Unable to allocate memory (96897080).
+Segment fault/Bus error occurred at 16ba because of 246 (r:1798020957)
+Flint exception (General error):
+    Unable to allocate memory (50152760).
+Segment fault/Bus error occurred at 16ba because of 246 (r:1798020957)
+MAXRSS_KB 3959712 CPU_s 649.04 SYS_s 12.39 ELAPSED_s 664.57
+EXIT 0

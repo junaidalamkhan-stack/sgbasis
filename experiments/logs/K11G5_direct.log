@@ -1,0 +1,4 @@
+PHASE sagbi_ms 467670 sizeH 11
+RESULT direct compose_ms 0 sagbi_ms 467670 sgb_ms 12270 total_ms 479940 sizeH 11 sizeS 4
+MAXRSS_KB 2616784 CPU_s 478.83 ELAPSED_s 482.43
+EXIT 0

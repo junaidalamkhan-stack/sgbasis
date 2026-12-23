@@ -1,0 +1,17 @@
+LIB "sgbasis.lib"; system("--ticks-per-sec",1000);
+ring R = 0,(x,y,z),dp;
+ideal G = x2, y2, xy+y, 2xy2+y9; ideal F = (x2)*(xy+y)+(y2), (xy+y)^2+(2xy2+y9);
+ring T = 0,(x,y,z),dp;
+ideal Theta = (x+z3)^3, (x2+y)^2, y2+z;
+list D = sgInducedRing(Theta, R); "NATIVE", D[1]; "WE", string(D[3]);
+list L = SGcomp(R, "G", "F", Theta, "SGBasis"); ideal HC = L[1]; ideal SC = L[2]; intvec tm = L[4];
+"RESULT wcomp sagbi_ms", tm[1], "sgb_ms", tm[2], "compose_ms", tm[3], "total_ms", sum(tm), "sizeH", size(HC), "sizeS", size(SC);
+write(":w res/K10G3_src.res", "ideal H = " + L[5] + "; ideal S = " + L[6] + ";");
+write(":w res/K10G3_lead.res", "ideal LHC = " + string(lead(HC)) + "; ideal LSC = " + string(lead(SC)) + ";");
+ideal M = lead(Theta); map mu = R, M; ideal GM = mu(G); ideal FM = mu(F);
+setring R; execute(read("res/K10G3_src.res")); setring T; ideal HM = mu(H); ideal SM = mu(S);
+int badLM; int i; for (i=1;i<=size(HC);i++) { if (leadmonom(HC[i]) != leadmonom(HM[i])) { badLM++; } }
+for (i=1;i<=size(SC);i++) { if (leadmonom(SC[i]) != leadmonom(SM[i])) { badLM++; } }
+"CHECK badLM", badLM;
+"CERT", sgCertify(GM,FM,HM,SM);
+quit;

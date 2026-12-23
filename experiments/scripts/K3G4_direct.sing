@@ -1,19 +1,11 @@
-LIB "sgbasis.lib"; LIB "sgcomp.lib"; system("--ticks-per-sec",1000);
-
+LIB "sgbasis.lib"; system("--ticks-per-sec",1000);
 ring s = 0,(x,y,z),dp;
-ideal G = x2, x4+x5+x6, x7, y2, y3+x8;
-ideal F = (x2)*(x7)+(x4+x5+x6), (x7)^2+(y2);
+ideal G = x2, x4+x5+x6, x7, y2, y3+x8; ideal F = (x2)*(x7)+(x4+x5+x6), (x7)^2+(y2);
 ring r = 0,(x,y,z),dp;
 ideal Theta = x2+y, y2+z, x+z2;
-map phi = s, Theta;
-int t0 = timer;
-ideal GC = phi(G); ideal FC = phi(F);
-int t1 = timer;
-ideal HD = sagbi(GC);
-int t2 = timer;
-ideal SD = SGBasis(FC,HD);
-int t3 = timer;
+map phi = s, Theta; int t0 = timer; ideal GC = phi(G); ideal FC = phi(F); int t1 = timer;
+ideal HD = sagbi(GC); int t2 = timer; "PHASE sagbi_ms", t2-t1, "sizeH", size(HD);
+ideal SD = SGBasis(FC,HD); int t3 = timer;
 "RESULT direct compose_ms", t1-t0, "sagbi_ms", t2-t1, "sgb_ms", t3-t2, "total_ms", t3-t0, "sizeH", size(HD), "sizeS", size(SD);
-write(":w K3G4_direct.res", "ideal HD = " + string(HD) + ";");
-write(":a K3G4_direct.res", "ideal SD = " + string(SD) + ";");
+write(":w res/K3G4_direct.res", "ideal HD = " + string(HD) + "; ideal SD = " + string(SD) + ";");
 quit;

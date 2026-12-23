@@ -1,0 +1,9 @@
+1. incomplete H: size(S), sgCheck, sgSagbiCheck: 2 0 1
+   complete H:   size(S), sgCertify: 5 0,0,0,0,0,0
+   LM(S): x2y2,xy2,x4,xy5,y8
+2. Theta=(v,w), rank 2, sgSameOrder: 1
+   Theta=(v,v), rank 1, sgSameOrder: 0
+3. H: x2,y2,xy+y,xy2+1/2y2
+   missing leading monomials in either direction, sgCheck: 0 0 0
+   sagbi under wp(2,2,3) (wrong): x2,y2,xy
+4. factor and difference: 324 0

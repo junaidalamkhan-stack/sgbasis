@@ -1,0 +1,42 @@
+// Checks behind statements of the paper, version 1.1 (Sections 3.2, 5.2 and 5.3).
+// Usage: SINGULARPATH=$PWD/lib Singular -q examples/checks_v1.1.sing
+LIB "sgbasis.lib";
+// 1. An incomplete H can pass sgCheck; sgSagbiCheck detects it (Section 5.3).
+ring r1 = 0,(x,y,z),dp;
+ideal G = x2,y2,xy+y; ideal F = x2*y2+xy+y,(xy+y)^2-x2;
+ideal S = SGBasis(F,G);
+"1. incomplete H: size(S), sgCheck, sgSagbiCheck:", size(S), sgCheck(S,G), sgSagbiCheck(G);
+ideal H = sagbi(G); S = SGBasis(F,H,1);
+"   complete H:   size(S), sgCertify:", size(S), sgCertify(G,F,H,S);
+"   LM(S):", string(lead(S));
+// 2. Order test when leading rows of W*E are dependent (Section 5.2).
+ring rk = 0,(u,v,w),lp;
+ideal Th = v,w; intmat WE = ordMatrix()*expMatrix(Th);
+"2. Theta=(v,w), rank 2, sgSameOrder:", sgSameOrder(WE,WE);
+Th = v,v; intmat WE2 = ordMatrix()*expMatrix(Th);
+"   Theta=(v,v), rank 1, sgSameOrder:", sgSameOrder(WE2,WE2);
+// 3. An induced weighted order: monomial substitution against the direct computation (Section 3.3).
+ring s = 0,(x,y,z),dp;
+ideal G = x2,y2,xy+y; ideal F = x2*y2+xy+y,(xy+y)^2-x2;
+ring t = 0,(x,y,z),dp;
+ideal Theta = x2+y+1,xy+z,z3+x;
+list L = SGcomp(s,"G","F",Theta,"SGBasis");
+map phi = s,Theta; ideal GC = phi(G); ideal FC = phi(F);
+ideal HD = sagbi(GC); ideal SD = SGBasis(FC,HD,1);
+"3. H:", L[5];
+"   missing leading monomials in either direction, sgCheck:", sgMissing(L[2],SD,HD), sgMissing(SD,L[2],HD), sgCheck(L[2],L[1]);
+ring rw = 0,(x,y,z),wp(2,2,3); ideal G = x2,y2,xy+y;
+"   sagbi under wp(2,2,3) (wrong):", string(sagbi(G));
+// 4. The scalar kappa(lambda) (Proposition 3.3): lambda = x2y4, factor 324.
+ring q = 0,(y,z,x),Dp;
+ideal G = x2,y2,xy+y; ideal F = x2*y2+xy+y,(xy+y)^2-x2; ideal H = sagbi(G); ideal S = SGBasis(F,H);
+sgSetup(H); poly lam = x2y4; poly s1 = S[1]; poly s2 = S[2];
+intvec e1 = sgMember(lam/leadmonom(s1)); intvec e2 = sgMember(lam/leadmonom(s2));
+poly a1 = sgLift(e1,H); poly a2 = sgLift(e2,H);
+poly sp = leadcoef(a2)*leadcoef(s2)*a1*s1-leadcoef(a1)*leadcoef(s1)*a2*s2;
+ring tt = 0,(x,y,z),lp; ideal Th = 3xy+y2+z+1,5xz+y2+z,2x+y+z+1; map phi = q,Th;
+ideal HT = phi(H); poly t1 = phi(s1); poly t2 = phi(s2); poly spc = phi(sp);
+poly b1 = sgLift(e1,HT); poly b2 = sgLift(e2,HT);
+poly spt = leadcoef(b2)*leadcoef(t2)*b1*t1-leadcoef(b1)*leadcoef(t1)*b2*t2;
+"4. factor and difference:", leadcoef(spt)/leadcoef(spc), spt-leadcoef(spt)/leadcoef(spc)*spc;
+quit;

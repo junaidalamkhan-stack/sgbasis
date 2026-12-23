@@ -1,0 +1,4 @@
+PHASE sagbi_ms 40210 sizeH 11
+RESULT direct compose_ms 0 sagbi_ms 40210 sgb_ms 6360 total_ms 46570 sizeH 11 sizeS 4
+MAXRSS_KB 521916 CPU_s 46.33 ELAPSED_s 46.75
+EXIT 0
