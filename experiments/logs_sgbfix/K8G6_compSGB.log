@@ -1,0 +1,4 @@
+RESULT compSGB sagbi_ms 110 sgb_ms 82450 compose_ms 627560 total_ms 710120 sizeS 7
+CHECK missing 0 minimal 4
+MAXRSS_KB 495436 CPU_s 710.51 SYS_s 1.19 ELAPSED_s 715.67
+EXIT 0

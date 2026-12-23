@@ -9,4 +9,4 @@ Changes in `lib/sgbasis.lib` (and in its copy in `patch/`):
 - `sgMonComp` and `SGcomp`: induced orders that are not dp, Dp or lp on permuted variables are treated through the monomial substitution LM(Θ).
 - `SGcomp` also returns the CPU times of the three steps.
 
-Experiments: new series with a third method (SG-basis in T from the transported SAGBI basis), 15 new examples with weighted induced orders, a CPU limit and a memory limit set by the operating system, separate times for all steps, and the phase in which an unfinished direct run stopped. The first series is in `archive_v1.0/`.
+Experiments: new series with a third method (SG-basis in T from the transported SAGBI basis), 15 new examples with weighted induced orders, a CPU limit and a memory limit set by the operating system, separate times for all steps, and the phase in which an unfinished direct run stopped. The first series is in `archive_v1.0/`. All runs with `SGB` and with the corrected `SGB` were made under the same limits; the runs that had not finished in the first series were repeated.

@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
 """Collect the logs into tables (LaTeX) and CSV files.
-usage: maketables.py ARCHIVE OUTDIR   (ARCHIVE: folder with results_sgb.csv and results_sgbfix.csv
-of the first series, used only for the runs that did not finish there)"""
+usage: maketables.py OUTDIR"""
 import re, os, csv, sys
-ARC, OUT = sys.argv[1], sys.argv[2]
+OUT = sys.argv[1]
 LIM = 900
 def log(d, n, k):
     f = f"{d}/{n}_{k}.log"; return open(f).read() if os.path.exists(f) else None
@@ -55,8 +54,8 @@ def table3(names, kind, label, caption, csvname):
     w = csv.writer(open(csvname, "w", newline="")); w.writerow("example H S comp_sagbi comp_sg comp_compose comp_total mixed_compose mixed_sg mixed_total direct_sagbi direct_sg direct_total ratio_direct_mixed ratio_mixed_comp direct_status direct_maxrss_kb H_direct".split()); w.writerows(rows)
     return rows
 
-def tableSGB(d, arc, label, caption, csvname, showratio):
-    A = {r["example"]: r for r in csv.DictReader(open(f"{ARC}/{arc}"))}; rows = []
+def tableSGB(d, label, caption, csvname, showratio):
+    rows = []
     out = [r"\begin{table}[htbp]", r"\centering\footnotesize\setlength{\tabcolsep}{4pt}", rf"\caption{{{caption}}}", rf"\label{{{label}}}",
         r"\begin{tabular}{@{}lrrrrrrrrrr" + ("r" if showratio else "") + "@{}}", r"\toprule", r" & \multicolumn{6}{c}{comp} & \multicolumn{4}{c}{direct}" + (" &" if showratio else "") + r"\\",
         r"\cmidrule(lr){2-7}\cmidrule(lr){8-11}",
@@ -65,18 +64,19 @@ def tableSGB(d, arc, label, caption, csvname, showratio):
     for n in SM:
         if prev and n[:2] != prev: out.append(r"\addlinespace")
         prev = n[:2]
-        ct = log(d, n, "compSGB"); C = kv(ct, "RESULT compSGB"); mc = kv(ct, "CHECK"); dt = log(d, n, "dirSGB"); D = kv(dt, "RESULT dirSGB"); md = kv(dt, "CHECK")
-        row = [lab(n)]
-        if C: row += [C["sizeS"], s(C["sagbi_ms"]), s(C["sgb_ms"]), s(C["compose_ms"]), s(C["total_ms"]), mc["missing"]]
-        else: row += ["--", "--", "--", "--", MARK.get(status(ct), "?") if ct else "limit", "--"]
-        if D: row += [s(D["sagbi_ms"]), s(D["sgb_ms"]), s(D["total_ms"]), md["missing"]]
-        elif dt: row += ["--", "--", MARK.get(status(dt), status(dt)), "--"]
-        else: row += ["--", "--", "n.r." if A[n]["direct_total_s"].startswith("n.r") else "limit", "--"]
-        row += [ratio(D["total_ms"], C["total_ms"]) if C and D and mc["missing"] == 0 and md["missing"] == 0 else "--"]
-        out.append(" & ".join(map(str, row if showratio else row[:-1])) + r"\\"); rows.append([n] + row[1:])
+        ct = log(d, n, "compSGB"); C = kv(ct, "RESULT compSGB"); mc = kv(ct, "CHECK"); dt = log(d, n, "dirSGB"); D = kv(dt, "RESULT dirSGB"); md = kv(dt, "CHECK"); P = kv(dt, "PHASE")
+        # not run: the SAGBI step of the direct method did not finish in the runs with SGBasis
+        nr = dt is None and kv(log("logs", n, "direct"), "PHASE") is None
+        cs = status(ct); ds = "n.r." if nr else status(dt); row = [lab(n)]
+        if C: row += [C["sizeS"], s(C["sagbi_ms"]), s(C["sgb_ms"]), s(C["compose_ms"]), s(C["total_ms"]), mc["missing"] if mc else "?"]
+        else: row += ["--", "--", "--", "--", MARK.get(cs, cs), "--"]
+        if D: row += [s(D["sagbi_ms"]), s(D["sgb_ms"]), s(D["total_ms"]), md["missing"] if md else "?"]
+        else: row += [s(P["sagbi_ms"]) if P else "--", "--", MARK.get(ds, ds), "--"]
+        row += [ratio(D["total_ms"], C["total_ms"]) if C and D and mc and md and mc["missing"] == 0 and md["missing"] == 0 else "--"]
+        out.append(" & ".join(map(str, row if showratio else row[:-1])) + r"\\"); rows.append([n] + row[1:] + [cs, ds])
     out += [r"\bottomrule", r"\end{tabular}", r"\end{table}"]
     open(f"{OUT}/{label.replace('tab:', 'table_')}.tex", "w").write("\n".join(out) + "\n")
-    w = csv.writer(open(csvname, "w", newline="")); w.writerow("example S comp_sagbi comp_sgb comp_compose comp_total comp_miss direct_sagbi direct_sgb direct_total direct_miss ratio".split()); w.writerows(rows)
+    w = csv.writer(open(csvname, "w", newline="")); w.writerow("example S comp_sagbi comp_sgb comp_compose comp_total comp_miss direct_sagbi direct_sgb direct_total direct_miss ratio comp_status direct_status".split()); w.writerows(rows)
     return rows
 
 CAP3 = (r"SG-bases computed with \texttt{SGBasis}, CPU times in seconds. \emph{comp}: $H$ and $S$ computed in $R$, both composed. \emph{mixed}: $H$ computed in $R$ "
@@ -86,6 +86,6 @@ if __name__ == "__main__":
     table3(SM, "comp", "tab:times", CAP3 + r"$^\ast$: \texttt{sagbi} returned $38$ elements in $T$.", "results.csv")
     table3(WE, "wcomp", "tab:weighted", r"Induced orders that are not \texttt{dp}, \texttt{Dp} or \texttt{lp} on permuted variables. Columns as in Table~\ref{tab:times}; the comp method and the SAGBI step of the mixed method use the monomial substitution of Proposition~\ref{prop:monomial}, and the time for recovering $H$ and $S$ is part of the composition time.", "results_weighted.csv")
     cap = (r"CPU times in seconds. $|S|$: size of the output in $R$. miss: number of minimal generators of $\LM(J)$ that the output does not reach; the output is an SG-basis if and only if miss $=0$. "
-           r"limit: stopped after $580$\,s of elapsed time in the first series of runs. n.r.: not run (see text).")
-    tableSGB("logs_sgb", "results_sgb.csv", "tab:sgb", r"\texttt{SGB} of the distributed library \texttt{sagbigrob.lib}~\cite{sagbigrob}. " + cap.replace("n.r.: not", r"mem: limit of 4.4\,GB of memory reached. n.r.: not"), "results_sgb.csv", False)
-    tableSGB("logs_sgbfix", "results_sgbfix.csv", "tab:sgbfix", r"\texttt{SGB} of the corrected library \texttt{sagbigrob\_fixed.lib}. Columns as in Table~\ref{tab:sgb}. The ratio (direct by comp) is given only when both outputs are SG-bases and both totals are at least 0.1\,s.", "results_sgbfix.csv", True)
+           rf"$>{LIM}$: CPU limit reached; mem: limit of 4.4\,GB of memory reached. n.r.: not run, because the SAGBI step of the direct method does not finish (Table~\ref{{tab:times}}).")
+    tableSGB("logs_sgb", "tab:sgb", r"\texttt{SGB} of the distributed library \texttt{sagbigrob.lib}~\cite{sagbigrob}. " + cap, "results_sgb.csv", False)
+    tableSGB("logs_sgbfix", "tab:sgbfix", r"\texttt{SGB} of the corrected library \texttt{sagbigrob\_fixed.lib}. Columns as in Table~\ref{tab:sgb}. The ratio (direct by comp) is given only when both outputs are SG-bases and both totals are at least 0.1\,s.", "results_sgbfix.csv", True)

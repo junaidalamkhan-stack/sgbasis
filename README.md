@@ -54,7 +54,7 @@ From `experiments/`, `./run.sh NAME KIND LIBDIR LOGDIR` starts one Singular proc
 - **Tables 3 and 4**: `K*_comp.sing` (Θ2–Θ8) and `K*_wcomp.sing` (Θ9–Θ11), `K*_mixed.sing`, `K*_direct.sing`; then `K*_verify.sing` compares the results in the target ring. Run the comp script first, because the others read the files that it writes to `res/`. The lines `CERT` give the six failure counts of `sgCertify`.
 - **Tables 5 and 6**: `K*_compSGB.sing` and `K*_dirSGB.sing`, with `lib` (logs in `logs_sgb/`) for Table 5 and `patch` (logs in `logs_sgbfix/`) for Table 6.
 - **Order checks**: `ordcheck/ordcheck.py` runs `ordcheck/K*_order.sing`; the output `ordcheck.out` has 35 lines "SAME ORDER".
-- `python3 maketables.py ../archive_v1.0/experiments OUTDIR` turns the logs into the LaTeX tables and the CSV files.
+- `python3 maketables.py OUTDIR` turns the logs into the LaTeX tables and the CSV files.
 
 The intermediate `.res` files are not included.
 
